@@ -16,6 +16,16 @@
               <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
               <li class="nav-item"><a class="nav-link" href="/customer/create-order">Create Order</a></li>
               <li class="nav-item"><a class="nav-link" href="/customer/orders">My Orders</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="#" onclick="
+                  localStorage.removeItem('token');
+                  localStorage.removeItem('user');
+                  document.cookie = 'token=; Max-Age=0; path=/';
+                  window.location.href = '/login';
+                ">
+                    Logout
+                  </a>
+                </li>
             <% } else if (role === 'agent') { %>
               <li class="nav-item"><a class="nav-link" href="/agent/dashboard">Dashboard</a></li>
             <% } else if (role === 'admin') { %>
