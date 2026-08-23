@@ -1,0 +1,19 @@
+<%- include('partials/header', { role: typeof role !== 'undefined' ? role : 'customer', user: typeof user !== 'undefined' ? user : {}, pageTitle: 'Tracking' }) %>
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <h3 class="mb-4">Tracking Timeline</h3>
+      <% if (order && order.status) { %>
+        <div class="timeline">
+          <div class="border-start ps-3">
+            <% if (order.status === 'CREATED' || order.status === 'PICKED_UP' || order.status === 'IN_TRANSIT' || order.status === 'OUT_FOR_DELIVERY' || order.status === 'DELIVERED' || order.status === 'FAILED') { %>
+              <div class="mb-3">
+                <strong>Current status:</strong> <span class="badge bg-primary"><%= order.status %></span>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      <% } %>
+      <p class="text-muted">This MVP stores a tracking event whenever the status changes. The timeline is available through the API.</p>
+    </div>
+  </div>
+<%- include('partials/footer') %>

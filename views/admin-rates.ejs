@@ -1,0 +1,33 @@
+<%- include('partials/header', { role: typeof role !== 'undefined' ? role : 'admin', user: typeof user !== 'undefined' ? user : {}, pageTitle: 'Rate Cards' }) %>
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <h3 class="mb-4">Rate Cards</h3>
+      <% if (rates && rates.length) { %>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Order Type</th>
+                <th>Intra Zone Rate</th>
+                <th>Inter Zone Rate</th>
+                <th>COD Surcharge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% rates.forEach((rate) => { %>
+                <tr>
+                  <td><%= rate.orderType %></td>
+                  <td>₹<%= rate.intraZoneRate %>/kg</td>
+                  <td>₹<%= rate.interZoneRate %>/kg</td>
+                  <td>₹<%= rate.codSurcharge %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="alert alert-info">No rate cards available.</div>
+      <% } %>
+    </div>
+  </div>
+<%- include('partials/footer') %>

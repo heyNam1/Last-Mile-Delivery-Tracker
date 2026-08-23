@@ -1,0 +1,72 @@
+<%- include('partials/header', { role: typeof role !== 'undefined' ? role : 'customer', user: typeof user !== 'undefined' ? user : {}, pageTitle: 'Dashboard' }) %>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3>Customer Dashboard</h3>
+      <p class="text-muted mb-0">Welcome, <%= user && user.name ? user.name : 'Customer' %></p>
+    </div>
+    <a href="/customer/create-order" class="btn btn-primary">Create order</a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">Total Orders</h6>
+          <h2><%= orders.length %></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">Delivered</h6>
+          <h2><%= orders.filter((order) => order.status === 'DELIVERED').length %></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="text-muted">In Transit</h6>
+          <h2><%= orders.filter((order) => order.status === 'IN_TRANSIT' || order.status === 'OUT_FOR_DELIVERY').length %></h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h5 class="mb-3">Recent orders</h5>
+      <% if (orders && orders.length) { %>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Status</th>
+                <th>Order Type</th>
+                <th>Total</th>
+                <th>Agent</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% orders.forEach((order, index) => { %>
+                <tr>
+                  <td><%= index + 1 %></td>
+                  <td><span class="badge bg-secondary"><%= order.status %></span></td>
+                  <td><%= order.orderType %></td>
+                  <td>₹<%= order.totalCharge || 0 %></td>
+                  <td><%= order.assignedAgent ? order.assignedAgent.name : 'Pending' %></td>
+                  <td><a href="/customer/orders/<%= order._id %>" class="btn btn-sm btn-outline-primary">View</a></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <p class="text-muted mb-0">No orders yet. Create your first order.</p>
+      <% } %>
+    </div>
+  </div>
+<%- include('partials/footer') %>

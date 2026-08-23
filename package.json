@@ -1,0 +1,32 @@
+{
+  "name": "last-mile-delivery-tracker",
+  "version": "1.0.0",
+  "description": "Last-mile delivery dashboard with order tracking and pricing logic",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "mongoose",
+    "delivery"
+  ],
+  "author": "Copilot",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.2",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.7.1",
+    "morgan": "^1.10.0",
+    "nodemailer": "^6.9.14"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^9.0.0"
+  }
+}

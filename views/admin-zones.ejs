@@ -1,0 +1,29 @@
+<%- include('partials/header', { role: typeof role !== 'undefined' ? role : 'admin', user: typeof user !== 'undefined' ? user : {}, pageTitle: 'Zones' }) %>
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <h3 class="mb-4">Zones</h3>
+      <% if (zones && zones.length) { %>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Areas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% zones.forEach((zone) => { %>
+                <tr>
+                  <td><%= zone.name %></td>
+                  <td><%= zone.areas.join(', ') %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="alert alert-info">No zones found.</div>
+      <% } %>
+    </div>
+  </div>
+<%- include('partials/footer') %>

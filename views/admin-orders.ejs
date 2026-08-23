@@ -1,0 +1,35 @@
+<%- include('partials/header', { role: typeof role !== 'undefined' ? role : 'admin', user: typeof user !== 'undefined' ? user : {}, pageTitle: 'Admin Orders' }) %>
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <h3 class="mb-4">Admin Orders</h3>
+      <% if (orders && orders.length) { %>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Zone</th>
+                <th>Agent</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% orders.forEach((order) => { %>
+                <tr>
+                  <td><%= order.customer ? order.customer.name : 'Customer' %></td>
+                  <td><span class="badge bg-secondary"><%= order.status %></span></td>
+                  <td><%= order.pickupZone ? order.pickupZone.name : 'Unknown' %></td>
+                  <td><%= order.assignedAgent ? order.assignedAgent.name : 'Unassigned' %></td>
+                  <td>₹<%= order.totalCharge || 0 %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="alert alert-info">No orders found.</div>
+      <% } %>
+    </div>
+  </div>
+<%- include('partials/footer') %>

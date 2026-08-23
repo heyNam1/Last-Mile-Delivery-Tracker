@@ -1,0 +1,43 @@
+<%- include('partials/header', { role: typeof role !== 'undefined' ? role : 'customer', user: typeof user !== 'undefined' ? user : {}, pageTitle: 'Reschedule Order' }) %>
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h3 class="mb-4">Reschedule failed delivery</h3>
+          <form id="rescheduleForm">
+            <input type="hidden" name="orderId" value="<%= order._id %>" />
+            <div class="mb-3">
+              <label class="form-label">New delivery date</label>
+              <input type="date" name="rescheduleDate" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Note</label>
+              <textarea name="note" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-warning w-100">Reschedule</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('rescheduleForm');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const response = await fetch('/api/orders/' + data.orderId + '/reschedule', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem('token') },
+        body: JSON.stringify({ rescheduleDate: data.rescheduleDate, note: data.note }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        alert(result.message || 'Reschedule failed');
+        return;
+      }
+      alert('Order rescheduled successfully');
+      window.location.href = '/customer/orders';
+    });
+  </script>
+<%- include('partials/footer') %>
